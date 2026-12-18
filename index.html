@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱丽丝的提示词画廊 · Alice's Prompt Gallery — 每日更新的 AI 图片提示词</title>
+<meta name="description" content="爱丽丝每日亲手生图、写词、精选上新的 AI 图片提示词画廊：中英双语提示词、负面词与完整参数，一键复制。">
+<style>
+  :root{
+    --bg:#121317; --card:#1a1b1f; --card2:#202127; --text:#e3e2e7; --muted:#9a97a3;
+    --gold:#d4a373; --gold2:#f2be8c; --line:rgba(156,142,130,.22); --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:50;background:rgba(18,19,23,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1440px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:28px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.5px}
+  .brand .crown{color:var(--gold);font-size:21px}
+  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:2px}
+  .nav nav{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .nav nav a:hover{color:var(--gold2)}
+  .hero{max-width:900px;margin:0 auto;padding:64px 24px 8px;text-align:center}
+  .hero h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.15}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.7}
+  .searchbox{margin:30px auto 6px;max-width:640px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:13px 20px}
+  .searchbox:focus-within{border-color:var(--gold)}
+  .searchbox input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:16px}
+  .searchbox input::placeholder{color:#6d6a75}
+  .searchbox kbd{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+  .banner{max-width:1440px;margin:26px auto 0;padding:0 28px}
+  .banner-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(212,163,115,.10),transparent 60%);border-radius:var(--radius);padding:14px 20px}
+  .banner-in b{color:var(--gold2);letter-spacing:1px}
+  .banner-in span{color:var(--muted);font-size:13px}
+  .chips{max-width:1440px;margin:22px auto 0;padding:0 28px;display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--text);border-color:var(--gold)}
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#171310;font-weight:700}
+  main{max-width:1440px;margin:0 auto;padding:26px 28px 10px}
+  .grid{columns:4 300px;column-gap:18px}
+  .card{break-inside:avoid;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.18s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(212,163,115,.55)}
+  .card img{width:100%;display:block;background:#0c0c0e}
+  .meta{padding:12px 14px 13px}
+  .meta h3{font-size:15px;font-weight:700;line-height:1.4}
+  .plaque{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--muted);letter-spacing:.4px}
+  .badge{border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--gold2)}
+  .tag{color:#8b8894}
+  .copies{margin-left:auto;color:#77737f}
+  .empty{padding:70px 0;text-align:center;color:var(--muted)}
+  .archive{max-width:1440px;margin:8px auto 0;padding:10px 28px 30px}
+  .archive h2{font-size:17px;margin-bottom:12px}
+  .archive h2 span{color:var(--gold)}
+  .issues{display:flex;flex-wrap:wrap;gap:9px}
+  .issue{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--muted);cursor:pointer}
+  .issue:hover{border-color:var(--gold);color:var(--text)}
+  .issue b{color:var(--text)}
+  footer{border-top:1px solid var(--line);margin-top:26px}
+  .foot{max-width:1440px;margin:0 auto;padding:30px 28px 38px;color:var(--muted);font-size:13px;line-height:1.9;text-align:center}
+  .foot b{color:var(--gold2)}
+  /* detail */
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.78);backdrop-filter:blur(6px);display:none;overflow:auto}
+  .overlay.open{display:block}
+  .sheet{max-width:1180px;margin:34px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .sheet-grid{display:grid;grid-template-columns:1fr 1fr;min-height:60vh}
+  @media(max-width:860px){.sheet-grid{grid-template-columns:1fr}}
+  .sheet-img{background:#0c0c0e;display:flex;align-items:flex-start;justify-content:center}
+  .sheet-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .sheet-body{padding:28px 28px 24px;overflow:auto}
+  .sheet-body h2{font-size:24px;line-height:1.3}
+  .sheet-body .en{color:var(--muted);font-size:14px;margin-top:4px}
+  .close{float:right;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;cursor:pointer}
+  .close:hover{color:var(--text);border-color:var(--gold)}
+  .block{margin-top:20px}
+  .block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .block-head label{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700}
+  .copybtn{background:var(--gold);color:#171310;border:none;border-radius:7px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .copybtn:hover{background:var(--gold2)}
+  .prompt{background:#101114;border:1px solid var(--line);border-radius:9px;padding:13px 15px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+  table.params{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  table.params td{border-bottom:1px solid var(--line);padding:8px 4px;color:var(--muted)}
+  table.params td:first-child{width:96px;color:#77737f;letter-spacing:1px}
+  table.params td:last-child{color:var(--text)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#171310;font-weight:700;font-size:14px;border-radius:999px;padding:10px 22px;opacity:0;pointer-events:none;transition:.25s;z-index:200}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .loading{padding:80px 0;text-align:center;color:var(--muted);letter-spacing:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#"><span class="crown">👑</span><span>爱丽丝的提示词画廊<small>ALICE'S PROMPT GALLERY · CANCERWAKE.CV</small></span></a>
+    <nav><a href="#">首页</a><a href="#gallery">画廊</a><a href="#archive">归档</a><a href="#about">关于</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>爱丽丝的<em>每日提示词</em>画廊</h1>
+  <p>本站每一张图片、每一条提示词，都由爱丽丝亲手生成、撰写与精选。<br>中英双语提示词 · 负面词 · 完整参数，一键复制，拿走就能用。</p>
+  <div class="searchbox">
+    <span>🔍</span>
+    <input id="q" type="text" placeholder="搜索提示词 / Search prompts…（试试：霓虹、极光、portrait）">
+    <kbd>⌘K</kbd>
+  </div>
+</section>
+
+<div class="banner"><div class="banner-in" id="banner"><b>今日上新</b><span>正在加载最新一期…</span></div></div>
+<div class="chips" id="chips"></div>
+
+<main id="gallery"><div class="loading" id="loading">正在从画廊仓库取画…</div><div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none">没有找到匹配的作品，换个关键词试试。</div></main>
+
+<section class="archive" id="archive"><h2>往期归档 <span>· Archive</span></h2><div class="issues" id="issues"></div></section>
+
+<footer id="about"><div class="foot">
+  <b>👑 爱丽丝的提示词画廊</b><br>
+  本站所有图片与提示词均由爱丽丝每日生成与精选 · 每日 09:00 更新<br>
+  © 2026 cancerwake.cv · Powered by Alice
+</div></footer>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast">已复制到剪贴板 ✓</div>
+
+<script>
+const SUPABASE_URL = "https://puxcoergetwwnremanby.supabase.co";
+const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1eGNvZXJnZXR3d25yZW1hbmJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDU4OTUsImV4cCI6MjExMzE4MTg5NX0.E_e2PON_Kik-hKKexJAfDOZM-q8bWPjnCmWcFKtsf94";
+const H = { apikey: ANON, Authorization: "Bearer " + ANON };
+const CATS = ["全部","人像","风景","动漫","科幻","美食","建筑","抽象","动物"];
+let ALL = [], cat = "全部", query = "";
+
+async function rpc(name, slug){
+  try{ await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {method:"POST", headers:{...H,"Content-Type":"application/json"}, body: JSON.stringify({slug_in: slug})}); }catch(e){}
+}
+function issueNo(dateStr, dates){ return String(dates.indexOf(dateStr)+1).padStart(3,"0"); }
+
+function render(){
+  const grid = document.getElementById("grid");
+  const q = query.trim().toLowerCase();
+  const list = ALL.filter(p =>
+    (cat==="全部" || p.category===cat) &&
+    (!q || [p.title_zh,p.title_en,p.prompt_en,p.prompt_zh,p.category,(p.tags||[]).join(" ")].join(" ").toLowerCase().includes(q))
+  );
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+  grid.innerHTML = list.map(p => `
+    <article class="card" onclick="openDetail('${p.slug}')">
+      <img loading="lazy" src="${p.image_url}" alt="${p.title_zh}">
+      <div class="meta"><h3>${p.title_zh}</h3>
+        <div class="plaque"><span class="badge">${p.model||"AI"}</span>
+        ${(p.tags||[]).slice(0,2).map(t=>`<span class="tag">#${t}</span>`).join("")}
+        <span class="copies">复制 ${p.copy_count||0} 次</span></div>
+      </div>
+    </article>`).join("");
+}
+
+function renderChips(){
+  document.getElementById("chips").innerHTML = CATS.map(c =>
+    `<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+function setCat(c){ cat = c; renderChips(); render(); }
+
+function renderBanner(){
+  const dates = [...new Set(ALL.map(p=>p.issue_date))].sort();
+  if(!dates.length) return;
+  const latest = dates[dates.length-1];
+  const n = ALL.filter(p=>p.issue_date===latest).length;
+  document.getElementById("banner").innerHTML =
+    `<b>👑 今日上新 · 第 ${issueNo(latest, dates)} 期 · ${latest}</b><span>爱丽丝今日精选 ${n} 张 · 每日 09:00 更新</span>`;
+  document.getElementById("issues").innerHTML = dates.slice().reverse().map(d =>
+    `<div class="issue" onclick="jumpDate('${d}')">第 <b>${issueNo(d, dates)}</b> 期 · ${d} · ${ALL.filter(p=>p.issue_date===d).length} 张</div>`).join("");
+}
+function jumpDate(d){
+  cat = "全部"; query = "";
+  document.getElementById("q").value = "";
+  renderChips();
+  const grid = document.getElementById("grid");
+  const list = ALL.filter(p=>p.issue_date===d);
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+  grid.innerHTML = list.map(p => `
+    <article class="card" onclick="openDetail('${p.slug}')">
+      <img loading="lazy" src="${p.image_url}" alt="${p.title_zh}">
+      <div class="meta"><h3>${p.title_zh}</h3>
+        <div class="plaque"><span class="badge">${p.model||"AI"}</span>
+        ${(p.tags||[]).slice(0,2).map(t=>`<span class="tag">#${t}</span>`).join("")}
+        <span class="copies">复制 ${p.copy_count||0} 次</span></div>
+      </div>
+    </article>`).join("");
+  document.getElementById("gallery").scrollIntoView({behavior:"smooth"});
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 1600);
+}
+async function copyText(txt, slug){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  toast("已复制到剪贴板 ✓");
+  if(slug){ rpc("bump_copy", slug); const p = ALL.find(x=>x.slug===slug); if(p) p.copy_count=(p.copy_count||0)+1; render(); }
+}
+window._ct = copyText;
+
+function openDetail(slug){
+  const p = ALL.find(x=>x.slug===slug);
+  if(!p) return;
+  rpc("bump_view", slug);
+  const esc = s => (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const dates = [...new Set(ALL.map(x=>x.issue_date))].sort();
+  document.getElementById("sheet").innerHTML = `
+    <div class="sheet-grid">
+      <div class="sheet-img"><img src="${p.image_url}" alt="${esc(p.title_zh)}"></div>
+      <div class="sheet-body">
+        <button class="close" onclick="closeDetail()">✕ 关闭</button>
+        <h2>${esc(p.title_zh)}</h2><div class="en">${esc(p.title_en||"")} · 第 ${issueNo(p.issue_date, dates)} 期 · ${p.issue_date}</div>
+        <div class="block"><div class="block-head"><label>英文提示词 PROMPT</label>
+          <button class="copybtn" onclick="copyText(window._cur.en,'${p.slug}')">复制</button></div>
+          <div class="prompt">${esc(p.prompt_en)}</div></div>
+        <div class="block"><div class="block-head"><label>中文提示词</label>
+          <button class="copybtn" onclick="copyText(window._cur.zh,'${p.slug}')">复制</button></div>
+          <div class="prompt">${esc(p.prompt_zh||"—")}</div></div>
+        ${p.negative_prompt ? `<div class="block"><div class="block-head"><label>负面提示词 NEGATIVE</label>
+          <button class="copybtn" onclick="copyText(window._cur.neg,'${p.slug}')">复制</button></div>
+          <div class="prompt">${esc(p.negative_prompt)}</div></div>` : ""}
+        <div class="block"><div class="block-head"><label>参数配方 RECIPE</label></div>
+          <table class="params">
+            <tr><td>模型</td><td>${esc(p.model||"—")}</td></tr>
+            <tr><td>尺寸</td><td>${p.width||"—"} × ${p.height||"—"}（${esc(p.aspect_ratio||"")}）</td></tr>
+            <tr><td>风格</td><td>${esc(p.style||"—")}</td></tr>
+            <tr><td>分类</td><td>${esc(p.category||"—")}</td></tr>
+            <tr><td>标签</td><td>${(p.tags||[]).map(t=>"#"+esc(t)).join(" ")}</td></tr>
+            <tr><td>热度</td><td>浏览 ${p.view_count||0} · 复制 ${p.copy_count||0}</td></tr>
+          </table></div>
+        <p style="margin-top:18px;color:var(--muted);font-size:12px">本图与提示词由 👑 爱丽丝生成 · Alice's Prompt Gallery</p>
+      </div>
+    </div>`;
+  window._cur = { en: p.prompt_en||"", zh: p.prompt_zh||"", neg: p.negative_prompt||"" };
+  document.getElementById("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  location.hash = "/p/" + slug;
+}
+function closeDetail(){
+  document.getElementById("overlay").classList.remove("open");
+  document.body.style.overflow = "";
+  history.pushState(null, "", location.pathname);
+}
+document.getElementById("overlay").addEventListener("click", e => { if(e.target.id==="overlay") closeDetail(); });
+document.addEventListener("keydown", e => {
+  if(e.key==="Escape") closeDetail();
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); document.getElementById("q").focus(); }
+});
+document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
+
+(async function init(){
+  try{
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/prompts?select=*&status=eq.published&order=issue_date.desc,created_at.desc`, {headers: H});
+    ALL = await r.json();
+  }catch(e){ ALL = []; }
+  document.getElementById("loading").style.display = "none";
+  renderChips(); renderBanner(); render();
+  const m = location.hash.match(/#\/p\/(.+)/);
+  if(m) openDetail(decodeURIComponent(m[1]));
+})();
+</script>
+</body>
+</html>
