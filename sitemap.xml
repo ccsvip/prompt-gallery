@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://cancerwake.cv/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/ballerina-morning-studio-1219.jpg</image:loc>
+      <image:title>晨光里的芭蕾舞者 — AI 人像提示词</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-001/neon-rain-portrait-woman.jpg</image:loc>
+      <image:title>霓虹雨夜人像 — AI 图片提示词</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-001/misty-mountain-lake-sunrise.jpg</image:loc>
+      <image:title>云海山湖日出 — AI 风景提示词</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/red-panda-snow-bamboo-1219.jpg</image:loc>
+      <image:title>雪竹林里的小熊猫 — AI 动物提示词</image:title>
+    </image:image>
+  </url>
+</urlset>
