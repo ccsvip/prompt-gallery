@@ -113,8 +113,8 @@
     main{padding:20px 0 6px}.archive{padding:10px 0 26px}.banner{padding:0 18px}
   }
   main{padding:26px 0 10px}
-  .grid{columns:4 300px;column-gap:18px}
-  .card{break-inside:avoid;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.18s}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;align-items:start}
+  .card{margin-bottom:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.18s}
   .card:hover{transform:translateY(-3px);border-color:rgba(212,163,115,.55)}
   .card img{width:100%;display:block;background:var(--img-bg)}
   .card{box-shadow:var(--shadow)}
