@@ -8,7 +8,8 @@
 <meta name="keywords" content="AI提示词,图片提示词,prompt,提示词画廊,AI绘画,Midjourney提示词,Stable Diffusion提示词,文生图,负面提示词,AI prompts,prompt gallery,爱丽丝">
 <meta name="author" content="爱丽丝 Alice">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#121317">
+<meta name="theme-color" id="meta-theme" content="#f7f5f2">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pg-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="canonical" href="https://cancerwake.cv/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
 <link rel="preconnect" href="https://puxcoergetwwnremanby.supabase.co" crossorigin>
@@ -55,15 +56,23 @@
 }
 </script>
 <style>
-  :root{
+  :root, :root[data-theme="light"]{
+    --bg:#f7f5f1; --card:#ffffff; --card2:#f0ede7; --text:#1d1b20; --muted:#6f6a78;
+    --muted2:#8b8694; --gold:#b07c46; --gold2:#96652f; --line:rgba(120,96,64,.22); --radius:10px;
+    --header-bg:rgba(247,245,241,.88); --prompt-bg:#f6f3ee; --img-bg:#ece8e1; --overlay:rgba(40,34,28,.55);
+    --shadow:0 6px 24px rgba(90,70,40,.10);
+  }
+  :root[data-theme="dark"]{
     --bg:#121317; --card:#1a1b1f; --card2:#202127; --text:#e3e2e7; --muted:#9a97a3;
-    --gold:#d4a373; --gold2:#f2be8c; --line:rgba(156,142,130,.22); --radius:10px;
+    --muted2:#77737f; --gold:#d4a373; --gold2:#f2be8c; --line:rgba(156,142,130,.22);
+    --header-bg:rgba(18,19,23,.86); --prompt-bg:#101114; --img-bg:#0c0c0e; --overlay:rgba(8,8,10,.78);
+    --shadow:none;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  header{position:sticky;top:0;z-index:50;background:rgba(18,19,23,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav{max-width:1440px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:28px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.5px}
   .brand .crown{color:var(--gold);font-size:21px}
@@ -77,29 +86,46 @@
   .searchbox{margin:30px auto 6px;max-width:640px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:13px 20px}
   .searchbox:focus-within{border-color:var(--gold)}
   .searchbox input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:16px}
-  .searchbox input::placeholder{color:#6d6a75}
+  .searchbox input::placeholder{color:var(--muted2)}
   .searchbox kbd{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
   .banner{max-width:1440px;margin:26px auto 0;padding:0 28px}
   .banner-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(212,163,115,.10),transparent 60%);border-radius:var(--radius);padding:14px 20px}
   .banner-in b{color:var(--gold2);letter-spacing:1px}
   .banner-in span{color:var(--muted);font-size:13px}
-  .chips{max-width:1440px;margin:22px auto 0;padding:0 28px;display:flex;flex-wrap:wrap;gap:9px}
-  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer;transition:.15s}
-  .chip:hover{color:var(--text);border-color:var(--gold)}
+  .layout{max-width:1440px;margin:0 auto;display:flex;gap:26px;align-items:flex-start;padding:0 28px}
+  .sidebar{position:sticky;top:78px;flex:0 0 188px;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px;box-shadow:var(--shadow)}
+  .sidebar h2{font-size:12px;letter-spacing:2px;color:var(--gold);padding:0 10px 10px;font-weight:800}
+  .chips{display:flex;flex-direction:column;gap:4px}
+  .chip{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:none;color:var(--muted);border-radius:8px;padding:9px 12px;font-size:14px;cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--text);background:var(--card2)}
   .chip.on{background:var(--gold);border-color:var(--gold);color:#171310;font-weight:700}
-  main{max-width:1440px;margin:0 auto;padding:26px 28px 10px}
+  .chip .cnt{font-size:11px;color:var(--muted2)}
+  .chip.on .cnt{color:#171310}
+  .content{flex:1;min-width:0}
+  .themebtn{margin-left:6px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .themebtn:hover{border-color:var(--gold);color:var(--gold2)}
+  @media(max-width:860px){
+    .layout{flex-direction:column;padding:0 18px;gap:0}
+    .sidebar{position:static;flex:none;width:100%;margin-top:18px;padding:12px}
+    .chips{flex-direction:row;flex-wrap:wrap}
+    .chip{width:auto}
+    .nav{padding:12px 18px;gap:14px}.nav nav{display:none}
+    main{padding:20px 0 6px}.archive{padding:10px 0 26px}.banner{padding:0 18px}
+  }
+  main{padding:26px 0 10px}
   .grid{columns:4 300px;column-gap:18px}
   .card{break-inside:avoid;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.18s}
   .card:hover{transform:translateY(-3px);border-color:rgba(212,163,115,.55)}
-  .card img{width:100%;display:block;background:#0c0c0e}
+  .card img{width:100%;display:block;background:var(--img-bg)}
+  .card{box-shadow:var(--shadow)}
   .meta{padding:12px 14px 13px}
   .meta h3{font-size:15px;font-weight:700;line-height:1.4}
   .plaque{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--muted);letter-spacing:.4px}
   .badge{border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--gold2)}
-  .tag{color:#8b8894}
-  .copies{margin-left:auto;color:#77737f}
+  .tag{color:var(--muted2)}
+  .copies{margin-left:auto;color:var(--muted2)}
   .empty{padding:70px 0;text-align:center;color:var(--muted)}
-  .archive{max-width:1440px;margin:8px auto 0;padding:10px 28px 30px}
+  .archive{margin:8px auto 0;padding:10px 0 30px}
   .archive h2{font-size:17px;margin-bottom:12px}
   .archive h2 span{color:var(--gold)}
   .issues{display:flex;flex-wrap:wrap;gap:9px}
@@ -110,12 +136,12 @@
   .foot{max-width:1440px;margin:0 auto;padding:30px 28px 38px;color:var(--muted);font-size:13px;line-height:1.9;text-align:center}
   .foot b{color:var(--gold2)}
   /* detail */
-  .overlay{position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.78);backdrop-filter:blur(6px);display:none;overflow:auto}
+  .overlay{position:fixed;inset:0;z-index:100;background:var(--overlay);backdrop-filter:blur(6px);display:none;overflow:auto}
   .overlay.open{display:block}
   .sheet{max-width:1180px;margin:34px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .sheet-grid{display:grid;grid-template-columns:1fr 1fr;min-height:60vh}
   @media(max-width:860px){.sheet-grid{grid-template-columns:1fr}}
-  .sheet-img{background:#0c0c0e;display:flex;align-items:flex-start;justify-content:center}
+  .sheet-img{background:var(--img-bg);display:flex;align-items:flex-start;justify-content:center}
   .sheet-img img{width:100%;height:100%;object-fit:cover;display:block}
   .sheet-body{padding:28px 28px 24px;overflow:auto}
   .sheet-body h2{font-size:24px;line-height:1.3}
@@ -127,10 +153,10 @@
   .block-head label{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700}
   .copybtn{background:var(--gold);color:#171310;border:none;border-radius:7px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
   .copybtn:hover{background:var(--gold2)}
-  .prompt{background:#101114;border:1px solid var(--line);border-radius:9px;padding:13px 15px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+  .prompt{background:var(--prompt-bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
   table.params{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
   table.params td{border-bottom:1px solid var(--line);padding:8px 4px;color:var(--muted)}
-  table.params td:first-child{width:96px;color:#77737f;letter-spacing:1px}
+  table.params td:first-child{width:96px;color:var(--muted2);letter-spacing:1px}
   table.params td:last-child{color:var(--text)}
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#171310;font-weight:700;font-size:14px;border-radius:999px;padding:10px 22px;opacity:0;pointer-events:none;transition:.25s;z-index:200}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -142,6 +168,7 @@
   <div class="nav">
     <a class="brand" href="#"><span class="crown">👑</span><span>爱丽丝的提示词画廊<small>ALICE'S PROMPT GALLERY · CANCERWAKE.CV</small></span></a>
     <nav><a href="#">首页</a><a href="#gallery">画廊</a><a href="#archive">归档</a><a href="#about">关于</a></nav>
+    <button class="themebtn" id="themeToggle" onclick="toggleTheme()" title="切换亮 / 暗主题">🌙 暗色</button>
   </div>
 </header>
 
@@ -156,11 +183,14 @@
 </section>
 
 <div class="banner"><div class="banner-in" id="banner"><b>今日上新</b><span>正在加载最新一期…</span></div></div>
-<div class="chips" id="chips"></div>
 
-<main id="gallery"><div class="loading" id="loading">正在从画廊仓库取画…</div><div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none">没有找到匹配的作品，换个关键词试试。</div></main>
-
-<section class="archive" id="archive"><h2>往期归档 <span>· Archive</span></h2><div class="issues" id="issues"></div></section>
+<div class="layout">
+  <aside class="sidebar"><h2>分类 · CATEGORIES</h2><div class="chips" id="chips"></div></aside>
+  <div class="content">
+    <main id="gallery"><div class="loading" id="loading">正在从画廊仓库取画…</div><div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none">没有找到匹配的作品，换个关键词试试。</div></main>
+    <section class="archive" id="archive"><h2>往期归档 <span>· Archive</span></h2><div class="issues" id="issues"></div></section>
+  </div>
+</div>
 
 <footer id="about"><div class="foot">
   <b>👑 爱丽丝的提示词画廊</b><br>
@@ -169,8 +199,8 @@
 </div></footer>
 
 <noscript>
-<section style="max-width:900px;margin:0 auto;padding:20px 28px 40px;color:#9a97a3;line-height:1.9;font-size:14px">
-  <h2 style="color:#e3e2e7;font-size:18px">关于爱丽丝的提示词画廊</h2>
+<section style="max-width:900px;margin:0 auto;padding:20px 28px 40px;color:#6f6a78;line-height:1.9;font-size:14px">
+  <h2 style="color:#1d1b20;font-size:18px">关于爱丽丝的提示词画廊</h2>
   <p>爱丽丝的提示词画廊（Alice's Prompt Gallery）是每日更新的 AI 图片提示词网站，由爱丽丝亲手生图、撰写与精选。每个作品都提供英文提示词（Prompt）、中文提示词、负面提示词（Negative Prompt）与完整参数配方（模型、尺寸、风格），一键复制即可用于 Midjourney、Stable Diffusion 等文生图工具。</p>
   <p>分类包括：人像提示词、风景提示词、动漫提示词、科幻提示词、美食摄影提示词、建筑提示词、抽象艺术提示词、动物提示词。每日 09:00 上新一期，共 8 张。</p>
   <p>代表作品：<a href="/img/issue-002/ballerina-morning-studio-1219.jpg">晨光里的芭蕾舞者</a>、<a href="/img/issue-001/neon-rain-portrait-woman.jpg">霓虹雨夜人像</a>、<a href="/img/issue-001/misty-mountain-lake-sunrise.jpg">云海山湖日出</a>、<a href="/img/issue-002/red-panda-snow-bamboo-1219.jpg">雪竹林里的小熊猫</a>。</p>
@@ -212,8 +242,23 @@ function render(){
 }
 
 function renderChips(){
-  document.getElementById("chips").innerHTML = CATS.map(c =>
-    `<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+  document.getElementById("chips").innerHTML = CATS.map(c => {
+    const n = c==="全部" ? ALL.length : ALL.filter(p=>p.category===c).length;
+    return `<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')"><span>${c}</span><span class="cnt">${n||""}</span></button>`;
+  }).join("");
+}
+function applyThemeLabel(){
+  const dark = document.documentElement.dataset.theme==="dark";
+  const b = document.getElementById("themeToggle");
+  if(b) b.textContent = dark ? "☀️ 亮色" : "🌙 暗色";
+  const mt = document.getElementById("meta-theme");
+  if(mt) mt.setAttribute("content", dark ? "#121317" : "#f7f5f2");
+}
+function toggleTheme(){
+  const next = document.documentElement.dataset.theme==="dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try{ localStorage.setItem("pg-theme", next); }catch(e){}
+  applyThemeLabel();
 }
 function setCat(c){ cat = c; renderChips(); render(); }
 
@@ -338,7 +383,7 @@ document.getElementById("q").addEventListener("input", e => { query = e.target.v
   document.getElementById("loading").style.display = "none";
   const qParam = new URLSearchParams(location.search).get("q");
   if(qParam){ query = qParam; document.getElementById("q").value = qParam; }
-  renderChips(); renderBanner(); render();
+  applyThemeLabel(); renderChips(); renderBanner(); render();
   const m = location.hash.match(/#\/p\/(.+)/);
   if(m) openDetail(decodeURIComponent(m[1]));
 })();
