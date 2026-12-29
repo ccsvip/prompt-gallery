@@ -5,44 +5,20 @@
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/red-panda-snow-bamboo-1219.jpg</image:loc>
-      <image:title>雪竹林里的小熊猫</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/danxia-canyon-river-1219.jpg</image:loc>
-      <image:title>丹霞峡谷的碧绿长河</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/astronaut-orbital-greenhouse-1219.jpg</image:loc>
-      <image:title>轨道温室里的宇航员</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/suzhou-garden-moon-gate-1219.jpg</image:loc>
-      <image:title>苏州园林的月洞门</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/ballerina-morning-studio-1219.jpg</image:loc>
-      <image:title>晨光里的芭蕾舞者</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/sichuan-hotpot-feast-1219.jpg</image:loc>
-      <image:title>沸腾的川味九宫格火锅</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/liquid-gold-ink-abstract-1219.jpg</image:loc>
-      <image:title>流金与墨蓝的交响</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-002/anime-wizard-library-1219.jpg</image:loc>
-      <image:title>魔法图书馆的少年术士</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://cancerwake.cv/img/issue-001/neon-rain-portrait-woman.jpg</image:loc>
       <image:title>霓虹雨夜里的侧脸</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-001/old-fisherman-dawn-portrait.jpg</image:loc>
+      <image:title>晨光里的老渔民</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://cancerwake.cv/img/issue-001/misty-mountain-lake-sunrise.jpg</image:loc>
       <image:title>云海山湖的日出</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-001/aurora-glacier-lagoon-iceland.jpg</image:loc>
+      <image:title>冰河湖上的极光</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-001/seaside-train-anime-girl.jpg</image:loc>
@@ -53,20 +29,52 @@
       <image:title>雨巷中的机器人</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-001/futuristic-museum-dusk.jpg</image:loc>
-      <image:title>黄昏里的未来博物馆</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-001/aurora-glacier-lagoon-iceland.jpg</image:loc>
-      <image:title>冰河湖上的极光</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://cancerwake.cv/img/issue-001/steaming-tonkotsu-ramen-macro.jpg</image:loc>
       <image:title>热气腾腾的豚骨拉面</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-001/old-fisherman-dawn-portrait.jpg</image:loc>
-      <image:title>晨光里的老渔民</image:title>
+      <image:loc>https://cancerwake.cv/img/issue-001/futuristic-museum-dusk.jpg</image:loc>
+      <image:title>黄昏里的未来博物馆</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/ballerina-morning-studio-1219.jpg</image:loc>
+      <image:title>晨光里的芭蕾舞者</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/danxia-canyon-river-1219.jpg</image:loc>
+      <image:title>丹霞峡谷的碧绿长河</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/anime-wizard-library-1219.jpg</image:loc>
+      <image:title>魔法图书馆的少年术士</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/astronaut-orbital-greenhouse-1219.jpg</image:loc>
+      <image:title>轨道温室里的宇航员</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/sichuan-hotpot-feast-1219.jpg</image:loc>
+      <image:title>沸腾的川味九宫格火锅</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/suzhou-garden-moon-gate-1219.jpg</image:loc>
+      <image:title>苏州园林的月洞门</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/liquid-gold-ink-abstract-1219.jpg</image:loc>
+      <image:title>流金与墨蓝的交响</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-002/red-panda-snow-bamboo-1219.jpg</image:loc>
+      <image:title>雪竹林里的小熊猫</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-003/violinist-old-street-dusk-1220.jpg</image:loc>
+      <image:title>黄昏老街的提琴手</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-003/rime-river-valley-winter-1220.jpg</image:loc>
+      <image:title>雾凇河谷的冬晨</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-003/mecha-girl-cherry-blossom-1220.jpg</image:loc>
@@ -85,20 +93,16 @@
       <image:title>摩洛哥庭院的蓝瓷</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-003/snowy-owl-pine-night-1220.jpg</image:loc>
-      <image:title>雪夜松枝上的雪鸮</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-003/violinist-old-street-dusk-1220.jpg</image:loc>
-      <image:title>黄昏老街的提琴手</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://cancerwake.cv/img/issue-003/prism-fractal-light-1220.jpg</image:loc>
       <image:title>棱镜光影的分形梦</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-003/rime-river-valley-winter-1220.jpg</image:loc>
-      <image:title>雾凇河谷的冬晨</image:title>
+      <image:loc>https://cancerwake.cv/img/issue-003/snowy-owl-pine-night-1220.jpg</image:loc>
+      <image:title>雪夜松枝上的雪鸮</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-004/lantern-festival-portrait-1221.jpg</image:loc>
+      <image:title>灯会里的红衣女子</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-004/terraced-fields-golden-hour-1221.jpg</image:loc>
@@ -129,12 +133,20 @@
       <image:title>珊瑚礁里的绿海龟</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-004/lantern-festival-portrait-1221.jpg</image:loc>
-      <image:title>灯会里的红衣女子</image:title>
+      <image:loc>https://cancerwake.cv/img/issue-005/highland-girl-portrait-1222.jpg</image:loc>
+      <image:title>高原阳光下的藏装少女</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-005/winter-rime-valley-1222.jpg</image:loc>
       <image:title>冬日雾凇河谷</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-005/anime-fox-mask-festival-1222.jpg</image:loc>
+      <image:title>夏日祭典的狐面少女</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-005/deep-sea-station-window-1222.jpg</image:loc>
+      <image:title>深海空间站的观察窗</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-005/midnight-ramen-steam-1222.jpg</image:loc>
@@ -151,18 +163,6 @@
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-005/red-fox-snowfield-1222.jpg</image:loc>
       <image:title>雪地里的赤狐</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-005/deep-sea-station-window-1222.jpg</image:loc>
-      <image:title>深海空间站的观察窗</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-005/anime-fox-mask-festival-1222.jpg</image:loc>
-      <image:title>夏日祭典的狐面少女</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-005/highland-girl-portrait-1222.jpg</image:loc>
-      <image:title>高原阳光下的藏装少女</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-006/neon-rain-qipao-portrait-1223.jpg</image:loc>
@@ -217,16 +217,16 @@
       <image:title>深夜拉面屋的蒸汽</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-007/blue-city-alley-morocco-1224.jpg</image:loc>
+      <image:title>摩洛哥蓝城小巷</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://cancerwake.cv/img/issue-007/liquid-metal-prism-1224.jpg</image:loc>
       <image:title>液态金属与棱镜之光</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-007/red-fox-snowfield-1224.jpg</image:loc>
       <image:title>雪原上的赤狐</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cancerwake.cv/img/issue-007/blue-city-alley-morocco-1224.jpg</image:loc>
-      <image:title>摩洛哥蓝城小巷</image:title>
     </image:image>
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-008/vienna-cafe-pianist-1225.jpg</image:loc>
@@ -355,6 +355,38 @@
     <image:image>
       <image:loc>https://cancerwake.cv/img/issue-011/rainforest-toucan-canopy-1228.jpg</image:loc>
       <image:title>雨林树冠的巨嘴鸟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/dunhuang-mural-restorer-1229.jpg</image:loc>
+      <image:title>敦煌洞窟里的壁画修复师</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/hulunbuir-birch-snowfield-1229.jpg</image:loc>
+      <image:title>呼伦贝尔白桦雪原暮色</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/observatory-astrologer-girl-1229.jpg</image:loc>
+      <image:title>天文台穹顶下的占星少女</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/lunar-lava-tube-city-1229.jpg</image:loc>
+      <image:title>月球熔岩管里的地下城</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/kyoto-matcha-dessert-1229.jpg</image:loc>
+      <image:title>京都庭院里的抹茶芭菲</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/istanbul-grand-bazaar-dome-1229.jpg</image:loc>
+      <image:title>大巴扎穹顶下的光束</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/golden-sound-waves-1229.jpg</image:loc>
+      <image:title>深蓝空间里的金色声波</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cancerwake.cv/img/issue-012/savanna-giraffe-sunrise-1229.jpg</image:loc>
+      <image:title>萨瓦纳日出的长颈鹿母子</image:title>
     </image:image>
   </url>
 </urlset>
